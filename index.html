@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yeung Ming Yuen - Resume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        .lang-en { display: block; }
+        .lang-zh { display: none; }
+        html[lang="zh"] .lang-en { display: none; }
+        html[lang="zh"] .lang-zh { display: block; }
+
+        .list-disc li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        .list-disc li::marker {
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+    <div class="fixed top-4 right-4 z-50">
+        <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-1 flex gap-1">
+            <button onclick="setLanguage('en')" id="btn-en" class="lang-btn px-4 py-2 rounded-md text-sm font-medium transition-colors bg-blue-600 text-white">EN</button>
+            <button onclick="setLanguage('zh')" id="btn-zh" class="lang-btn px-4 py-2 rounded-md text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-700">中</button>
+            <button onclick="toggleDarkMode()" id="btn-dark" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gray-600 hover:bg-gray-100 dark:bg-gray-700 dark:text-yellow-400 dark:hover:bg-gray-700 flex items-center">
+                <svg id="icon-sun" class="h-5 w-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                </svg>
+                <svg id="icon-moon" class="h-5 w-5 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <aside class="lg:col-span-1 space-y-6">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <div class="flex flex-col items-center text-center">
+                        <div class="w-40 h-40 rounded-full overflow-hidden shadow-lg mb-4">
+                            <img src="boss.png" alt="Yeung Ming Yuen" class="w-full h-full object-cover" onerror="this.style.display='none'; this.parentElement.innerHTML='<div class=\'w-full h-full bg-gradient-to-br from-blue-500 to-blue-700 rounded-full flex items-center justify-center text-white text-5xl font-bold\'>YM</div>'">
+                        </div>
+                        <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">Yeung Ming Yuen</h1>
+                        <p class="text-gray-600 dark:text-gray-400 mb-4">
+                            <span class="lang-en">Analyst Programmer</span>
+                            <span class="lang-zh">分析程式師</span>
+                        </p>
+                        <div class="flex items-center gap-2 text-gray-500 dark:text-gray-400 mb-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            <span class="lang-en">Hong Kong</span>
+                            <span class="lang-zh">香港</span>
+                        </div>
+                        <a href="resume.pdf" download="resume.pdf" class="w-full flex items-center justify-center gap-2 bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l4-4m4 4v4m0-4h9a2 2 0 002 2H9a2 2 0 00-2-2V6a2 2 0 012-2h9a2 2 0 012 2v4" />
+                            </svg>
+                            <span class="lang-en">Download Resume</span>
+                            <span class="lang-zh">下載簡歷</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span class="lang-en">Contact</span>
+                        <span class="lang-zh">聯絡方式</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <a href="mailto:ymyuen56@gmail.com" class="flex items-center gap-3 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            <span>ymyuen56@gmail.com</span>
+                        </a>
+                        <a href="tel:+85290625592" class="flex items-center gap-3 text-gray-700 dark:text-gray-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            <span>+852 90625592</span>
+                        </a>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707-.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                        </svg>
+                        <span class="lang-en">Skills</span>
+                        <span class="lang-zh">技能專長</span>
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm font-medium">Python</span>
+                        <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">Golang</span>
+                        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm font-medium">Java</span>
+                        <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 rounded-full text-sm font-medium">PHP</span>
+                        <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm font-medium">React.js</span>
+                        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm font-medium">PostgreSQL</span>
+                        <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">MySQL</span>
+                        <span class="px-3 py-1 bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200 rounded-full text-sm font-medium">Redis</span>
+                        <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 rounded-full text-sm font-medium">Docker</span>
+                        <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded-full text-sm font-medium">AWS Media Service</span>
+                        <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 rounded-full text-sm font-medium">AWS CloudFront</span>
+                        <span class="px-3 py-1 bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-200 rounded-full text-sm font-medium">AWS S3</span>
+                        <span class="px-3 py-1 bg-pink-100 dark:bg-pink-900 text-pink-800 dark:text-pink-200 rounded-full text-sm font-medium">Kafka</span>
+                        <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">Node.js</span>
+                        <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm font-medium">TypeScript</span>
+                        <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded-full text-sm font-medium">AWS Lambda</span>
+                        <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900 text-orange-800 dark:text-orange-200 rounded-full text-sm font-medium">AWS SQS</span>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 00-3.138-3.138 3.42 3.42 0 00-.806-1.946z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14" />
+                        </svg>
+                        <span class="lang-en">Awards</span>
+                        <span class="lang-zh">獎項</span>
+                    </h3>
+                    <ul class="space-y-3 text-gray-700 dark:text-gray-300">
+                        <li class="flex items-start gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-500 dark:text-yellow-400 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <span class="lang-en">Certificate of outstanding academic achievement in academic year 2014-2015</span>
+                            <span class="lang-zh">2014-2015 學年度優異學業成就證書</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-500 dark:text-yellow-400 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                            </svg>
+                            <span class="lang-en">Certificate of outstanding academic achievement in academic year 2013-2014</span>
+                            <span class="lang-zh">2013-2014 學年度優異學業成就證書</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                        </svg>
+                        <span class="lang-en">Languages</span>
+                        <span class="lang-zh">語言能力</span>
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700 dark:text-gray-300">
+                                <span class="lang-en">Chinese</span>
+                                <span class="lang-zh">中文</span>
+                            </span>
+                            <span class="px-2 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded text-xs font-medium">
+                                <span class="lang-en">Native</span>
+                                <span class="lang-zh">母語</span>
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700 dark:text-gray-300">
+                                <span class="lang-en">English</span>
+                                <span class="lang-zh">英語</span>
+                            </span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs font-medium">
+                                <span class="lang-en">Fair</span>
+                                <span class="lang-zh">良好</span>
+                            </span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-700 dark:text-gray-300">
+                                 <span class="lang-en">Putonghua</span>
+                                <span class="lang-zh">普通話</span>
+                            </span>
+                            <span class="px-2 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded text-xs font-medium">
+                                <span class="lang-en">Fair</span>
+                                <span class="lang-zh">良好</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <main class="lg:col-span-2 space-y-6">
+                <section class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                        <span class="lang-en">Working Experience</span>
+                        <span class="lang-zh">工作經驗</span>
+                    </h2>
+                    <div class="space-y-6">
+                        <div class="border-l-4 border-blue-500 dark:border-blue-400 pl-4">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Zensis Limited</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">May 2024 - June 2026</span>
+                            </div>
+                            <p class="text-blue-600 dark:text-blue-400 font-medium mb-2">
+                                <span class="lang-en">Analyst Programmer</span>
+                                <span class="lang-zh">分析程式師</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Node.js</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">TypeScript</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">AWS Lambda</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">AWS SQS</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">MongoDB</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Redis</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Java</span>
+                            </div>
+                            <ul class="text-gray-700 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                <li>
+                                    <span class="lang-en">Participated in migrating a legacy Java-based monolith to an AWS Lambda serverless architecture using Node.js and TypeScript; optimized esbuild bundling (tree-shaking, minification, AWS SDK externalization) to reduce Lambda package size and cold-start overhead</span>
+                                    <span class="lang-zh">參與將舊有 Java 單體系統遷移至 AWS Lambda 無伺服器架構（Node.js、TypeScript）；優化 esbuild 打包設定（tree-shaking、壓縮、AWS SDK 外部化）以縮減 Lambda 部署套件大小及冷啟動開銷</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Designed and implemented 20+ REST APIs for a multi-channel crisis counselling platform, covering conversation lifecycle management, safety planning, encrypted client key management, and service-hour reporting</span>
+                                    <span class="lang-zh">設計並實作 20+ 個 REST API 應用於多頻道危機輔導平台，涵蓋對話生命週期管理、安全計劃、加密客戶金鑰管理及服務時段報表</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Developed a state-machine-driven chatbot with Redis-backed state persistence and AWS SQS asynchronous message processing for service-hour-aware routing and appointment scheduling</span>
+                                    <span class="lang-zh">開發基於狀態機的聊天機器人，採用 Redis 狀態持久化及 AWS SQS 非同步訊息處理，支援依服務時段路由及預約排程</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Implemented SMS/MMS messaging gateway API (Phase 1 direct-send) with SMPP-based SMSC integration and MongoDB persistence for SmarTone telecommunications</span>
+                                    <span class="lang-zh">實作 SMS/MMS 訊息閘道 API（第一階段直接發送），整合 SMPP 協定 SMSC 及 MongoDB 持久化，應用於 SmarTone 電訊服務</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Solely owned the 5G Standalone (SA) location proof-of-concept from architecture design through implementation, including 3GPP-compliant NAS security key derivation (HMAC-SHA256), HTTP/2-NGAP packet correlation, and NAS PDU decryption pipeline</span>
+                                    <span class="lang-zh">獨立負責 5G 獨立組網（SA）定位概念驗證，從架構設計至實作，包括符合 3GPP 標準的 NAS 安全金鑰推導（HMAC-SHA256）、HTTP/2-NGAP 封包關聯及 NAS PDU 解密流程</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="border-l-4 border-blue-500 dark:border-blue-400 pl-4">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Meta Air Labs Limited</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">June 2022 - December 2023</span>
+                            </div>
+                            <p class="text-blue-600 dark:text-blue-400 font-medium mb-2">
+                                <span class="lang-en">Analyst Programmer</span>
+                                <span class="lang-zh">分析程式師</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Python</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">PostgreSQL</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Kafka</span>
+                            </div>
+                            <ul class="text-gray-700 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                <li>
+                                    <span class="lang-en">Implemented blockchain (Cardano and Ripple) transaction signature service</span>
+                                    <span class="lang-zh">實作區塊鏈（Cardano 和 Ripple）交易簽名服務</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Implemented blockchain (Cardano and Ripple) transaction broadcast service</span>
+                                    <span class="lang-zh">實作區塊鏈（Cardano 和 Ripple）交易廣播服務</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Integrated third-party API to support blockchain transaction monitoring service</span>
+                                    <span class="lang-zh">整合第三方 API 以支持區塊鏈交易監控服務</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="border-l-4 border-blue-500 dark:border-blue-400 pl-4">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">IDEOGRAMS (Former Alliance Computer System Limited)</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">January 2022 - May 2022</span>
+                            </div>
+                            <p class="text-blue-600 dark:text-blue-400 font-medium mb-2">
+                                <span class="lang-en">Analyst Programmer</span>
+                                <span class="lang-zh">分析程式師</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">AWS Media Service</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Golang</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Docker</span>
+                            </div>
+                            <ul class="text-gray-700 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                <li>
+                                    <span class="lang-en">Designed and implemented control function of Nimble Streamer (Live Streaming Platform)</span>
+                                    <span class="lang-zh">設計並實作 Nimble Streamer（直播平台）的控制功能</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Implemented DRM (Digital Rights Management) Proxy Server</span>
+                                    <span class="lang-zh">實作 DRM（數位權利管理）代理伺服器</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Designed and implemented a ticket system for live-streaming</span>
+                                    <span class="lang-zh">設計並實作直播的票務系統</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Integrated AWS media service and DRM service to support live-streaming service</span>
+                                    <span class="lang-zh">整合 AWS 媒體服務和 DRM 服務以支持直播服務</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Performed control function design of AWS media service</span>
+                                    <span class="lang-zh">執行 AWS 媒體服務的控制功能設計</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="border-l-4 border-blue-500 dark:border-blue-400 pl-4">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Alliance Computer System Limited</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">July 2019 - December 2021</span>
+                            </div>
+                            <p class="text-blue-600 dark:text-blue-400 font-medium mb-2">
+                                <span class="lang-en">Analyst Programmer</span>
+                                <span class="lang-zh">分析程式師</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Golang</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Docker</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">MySQL</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Redis</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">React.js</span>
+                            </div>
+                            <ul class="text-gray-700 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                <li>
+                                    <span class="lang-en">Implemented function enhancement to PBX system and PBX administration system</span>
+                                    <span class="lang-zh">實作 PBX 系統和 PBX 管理系統的功能增強</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Designed and implemented Caller Information supporting system</span>
+                                    <span class="lang-zh">設計並實作來電者資訊支援系統</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Provided debugging to PBX and any PBX supporting system</span>
+                                    <span class="lang-zh">為 PBX 和任何 PBX 支援系統提供除錯</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Participated in ad hoc support</span>
+                                    <span class="lang-zh">參與臨時支援</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Provided system deployment and overall testing</span>
+                                    <span class="lang-zh">提供系統部署和整體測試</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Performed user requirement collection and function prototype design</span>
+                                    <span class="lang-zh">執行使用者需求收集和功能原型設計</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="border-l-4 border-blue-500 dark:border-blue-400 pl-4">
+                            <div class="flex flex-col md:flex-row md:items-center md:justify-between mb-2">
+                                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">SHIJI Information Technology (HK)</h3>
+                                <span class="text-sm text-gray-500 dark:text-gray-400">June 2018 - May 2019</span>
+                            </div>
+                            <p class="text-blue-600 dark:text-blue-400 font-medium mb-2">
+                                <span class="lang-en">Programmer</span>
+                                <span class="lang-zh">程式設計師</span>
+                            </p>
+                            <div class="flex flex-wrap gap-2 mb-3">
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">Java</span>
+                                <span class="px-2 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded text-xs">PHP</span>
+                            </div>
+                            <ul class="text-gray-700 dark:text-gray-300 space-y-2 list-disc list-inside">
+                                <li>
+                                    <span class="lang-en">Implemented function enhancement to POS system</span>
+                                    <span class="lang-zh">實作 POS 系統的功能增強</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Provided debugging to existing POS system</span>
+                                    <span class="lang-zh">為現有 POS 系統提供除錯</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Prepared user guide document for new function of POS system</span>
+                                    <span class="lang-zh">準備 POS 系統新功能的使用者指南文件</span>
+                                </li>
+                                <li>
+                                    <span class="lang-en">Participated in user support</span>
+                                    <span class="lang-zh">參與使用者支援</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                            <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                        </svg>
+                        <span class="lang-en">Education</span>
+                        <span class="lang-zh">教育背景</span>
+                    </h2>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">B.Sc. (Hons) In Information Technology</h3>
+                            <p class="text-blue-600 dark:text-blue-400">The Hong Kong Polytechnic University</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                                <span class="lang-en">GPA: 2.92 • Second Class Honors, Division 2</span>
+                                <span class="lang-zh">GPA: 2.92 • 二等榮譽，第二級</span>
+                            </p>
+                        </div>
+
+                        <div class="p-4 bg-gray-50 dark:bg-gray-700 rounded-xl">
+                            <h3 class="text-lg font-semibold text-gray-900 dark:text-white">
+                                <span class="lang-en">Higher Diploma In Computer And Information Engineering</span>
+                                <span class="lang-zh">電腦與資訊工程高級文憑</span>
+                            </h3>
+                            <p class="text-blue-600 dark:text-blue-400">Hong Kong Institute of Vocation Education (Shan Tin)</p>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                                <span class="lang-en">Grading: Distinction</span>
+                                <span class="lang-zh">成績：優異</span>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+                <section class="bg-white dark:bg-gray-800 rounded-xl shadow-sm p-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-purple-600 dark:text-purple-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                            <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                        </svg>
+                        <span class="lang-en">Udemy Certificates</span>
+                        <span class="lang-zh">Udemy 課程證書</span>
+                    </h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <a href="https://www.udemy.com/certificate/UC-644fb567-a318-40cc-abff-b06f6f9555e0/" target="_blank" class="group border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-lg hover:border-purple-300 dark:hover:border-purple-500 transition-all">
+                            <div class="flex items-start gap-4">
+                                   <div class="flex-shrink-0 w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center">
+                                    <img src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy.svg" alt="Udemy" class="w-10 h-10" onerror="this.style.display='none'">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-600 dark:text-purple-400" fill="currentColor" viewBox="0 0 24 24" style="display:none">
+                                        <path d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                                        <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1">
+                                        <span class="lang-en">Understanding TypeScript</span>
+                                        <span class="lang-zh">Understanding TypeScript</span>
+                                    </h3>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                                        <span class="lang-en">Boost your JavaScript projects with TypeScript</span>
+                                        <span class="lang-zh">使用 TypeScript 增強你的 JavaScript 專案</span>
+                                    </p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                                        <span class="lang-en">Instructor: Maximilian Schwarzmüller</span>
+                                        <span class="lang-zh">導師: Maximilian Schwarzmüller</span>
+                                    </p>
+                                    <div class="flex flex-wrap gap-2 mb-3">
+                                        <span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 rounded-full text-sm font-medium">TypeScript</span>
+                                        <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded-full text-sm font-medium">JavaScript</span>
+                                        <span class="px-3 py-1 bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200 rounded-full text-sm font-medium">React</span>
+                                        <span class="px-3 py-1 bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-200 rounded-full text-sm font-medium">Node.js</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                            <a href="https://udemy-certificate.s3.amazonaws.com/pdf/UC-95dc4af0-d5b4-487d-a1f2-c88ea218d089.pdf" target="_blank" class="group border border-gray-200 dark:border-gray-700 rounded-xl p-6 hover:shadow-lg hover:border-purple-300 dark:hover:border-purple-500 transition-all">
+                            <div class="flex items-start gap-4">
+                                   <div class="flex-shrink-0 w-16 h-16 bg-purple-100 dark:bg-purple-900 rounded-xl flex items-center justify-center">
+                                    <img src="https://www.udemy.com/staticx/udemy/images/v7/logo-udemy.svg" alt="Udemy" class="w-10 h-10" onerror="this.style.display='none'">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-purple-600 dark:text-purple-400" fill="currentColor" viewBox="0 0 24 24" style="display:none">
+                                        <path d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                                        <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                                    </svg>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-1">
+                                        <span class="lang-en">Spring Boot 3, Spring 6 & Hibernate for Beginners</span>
+                                        <span class="lang-zh">Spring Boot 3, Spring 6 & Hibernate for Beginners</span>
+                                    </h3>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                                        <span class="lang-en"> Spring Boot 3: Learn Spring 6, Spring Core, Spring REST, Spring Security, JPA, Hibernate, Swagger, Spring MVC, MySQL</span>
+                                        <span class="lang-zh"> Spring Boot 3: Learn Spring 6, Spring Core, Spring REST, Spring Security, JPA, Hibernate, Swagger, Spring MVC, MySQL</span>
+                                    </p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
+                                        <span class="lang-en">Instructor: Chad Darby</span>
+                                        <span class="lang-zh">導師: Chad Darby</span>
+                                    </p>
+                                    <div class="flex flex-wrap gap-2 mb-3">
+                                        <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200 rounded-full text-sm font-medium">Spring boot</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </section>
+            </main>
+        </div>
+        <footer class="text-center py-8 text-gray-500 dark:text-gray-400 text-sm">
+            <p>
+                <span class="lang-en">&copy; 2024 Yeung Ming Yuen. All rights reserved.</span>
+                <span class="lang-zh">&copy; 2024 楊銘源. 版權所有。</span>
+            </p>
+            <p class="mt-2">
+                <span class="lang-en">Powered by GLM</span>
+                <span class="lang-zh">由 GLM 驅動</span>
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('darkMode', 'false');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('darkMode', 'true');
+            }
+        }
+
+        function setLanguage(lang) {
+            document.documentElement.setAttribute('lang', lang);
+
+            const btnEn = document.getElementById('btn-en');
+            const btnZh = document.getElementById('btn-zh');
+
+            if (lang === 'en') {
+                btnEn.classList.add('bg-blue-600', 'text-white');
+                btnEn.classList.remove('text-gray-600', 'hover:bg-gray-100', 'dark:text-gray-300', 'dark:hover:bg-gray-700', 'dark:bg-gray-700');
+                btnZh.classList.remove('bg-blue-600', 'text-white', 'dark:bg-gray-700');
+                btnZh.classList.add('text-gray-600', 'hover:bg-gray-100', 'dark:text-gray-300', 'dark:hover:bg-gray-700');
+            } else {
+                btnZh.classList.add('bg-blue-600', 'text-white');
+                btnZh.classList.remove('text-gray-600', 'hover:bg-gray-100', 'dark:text-gray-300', 'dark:hover:bg-gray-700', 'dark:bg-gray-700');
+                btnEn.classList.remove('bg-blue-600', 'text-white', 'dark:bg-gray-700');
+                btnEn.classList.add('text-gray-600', 'hover:bg-gray-100', 'dark:text-gray-300', 'dark:hover:bg-gray-700');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const browserLang = navigator.language || navigator.userLanguage;
+            if (browserLang.startsWith('zh')) {
+                setLanguage('zh');
+            } else {
+                setLanguage('en');
+            }
+
+            const savedDarkMode = localStorage.getItem('darkMode');
+            if (savedDarkMode === 'true') {
+                document.documentElement.classList.add('dark');
+            } else if (savedDarkMode === null && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                document.documentElement.classList.add('dark');
+            }
+        });
+    </script>
+</body>
+</html>
